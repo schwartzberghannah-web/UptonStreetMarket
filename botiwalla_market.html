@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The DC Asian Market — Upton Place</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --saffron: #E8793A;
+    --turmeric: #D4A017;
+    --cream: #FAF3E8;
+    --deep: #1A1208;
+    --spice: #8B2500;
+    --sage: #4A5C3E;
+    --blush: #F2D4BC;
+    --ink: #2C1A0E;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 48px;
+    background: rgba(250,243,232,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(232,121,58,0.15);
+  }
+
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 0.12em;
+    color: var(--spice);
+  }
+
+  .nav-links {
+    display: flex; gap: 36px; list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 13px; font-weight: 500;
+    text-decoration: none; color: var(--ink);
+    letter-spacing: 0.06em; text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--saffron); }
+
+  .nav-cta {
+    background: var(--saffron);
+    color: white !important;
+    padding: 10px 22px;
+    border-radius: 2px;
+    transition: background 0.2s !important;
+  }
+
+  .nav-cta:hover { background: var(--spice) !important; color: white !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+    padding-top: 80px;
+  }
+
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 80px 64px 80px 72px;
+    position: relative; z-index: 2;
+  }
+
+  .hero-eyebrow {
+    font-size: 11px; font-weight: 500;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--saffron);
+    margin-bottom: 20px;
+    display: flex; align-items: center; gap: 12px;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    display: block; width: 32px; height: 1px;
+    background: var(--saffron);
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(52px, 6vw, 82px);
+    font-weight: 900;
+    line-height: 1.0;
+    color: var(--deep);
+    margin-bottom: 28px;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--saffron);
+  }
+
+  .hero-subtitle {
+    font-size: 17px; font-weight: 300;
+    line-height: 1.7;
+    color: #5C4030;
+    max-width: 420px;
+    margin-bottom: 44px;
+  }
+
+  .hero-buttons {
+    display: flex; gap: 16px; flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--saffron);
+    color: white;
+    padding: 16px 36px;
+    font-size: 13px; font-weight: 500;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: background 0.2s, transform 0.2s;
+    display: inline-block;
+  }
+
+  .btn-primary:hover { background: var(--spice); transform: translateY(-2px); }
+
+  .btn-outline {
+    border: 1.5px solid var(--ink);
+    color: var(--ink);
+    padding: 16px 36px;
+    font-size: 13px; font-weight: 500;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: all 0.2s;
+    display: inline-block;
+  }
+
+  .btn-outline:hover { background: var(--ink); color: var(--cream); }
+
+  .hero-right {
+    position: relative; overflow: hidden;
+  }
+
+  .hero-bg-pattern {
+    position: absolute; inset: 0;
+    background: var(--deep);
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .hero-pattern-text {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 180px;
+    color: rgba(232,121,58,0.08);
+    letter-spacing: -0.02em;
+    text-align: center;
+    line-height: 0.85;
+    user-select: none;
+    padding: 40px;
+  }
+
+  .hero-badge {
+    position: absolute;
+    bottom: 60px; left: 50%;
+    transform: translateX(-50%);
+    background: var(--saffron);
+    color: white;
+    padding: 20px 32px;
+    text-align: center;
+    border-radius: 2px;
+    min-width: 240px;
+  }
+
+  .hero-badge-date {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px; letter-spacing: 0.06em;
+    display: block; line-height: 1;
+  }
+
+  .hero-badge-sub {
+    font-size: 12px; font-weight: 500;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    opacity: 0.85; margin-top: 4px;
+    display: block;
+  }
+
+  .hero-scroll {
+    position: absolute; bottom: 40px; left: 72px;
+    display: flex; align-items: center; gap: 10px;
+    font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase;
+    color: #8B6B50; opacity: 0.7;
+  }
+
+  .hero-scroll::after {
+    content: '';
+    display: block; width: 48px; height: 1px;
+    background: currentColor;
+  }
+
+  /* ABOUT MARKET */
+  .section-market {
+    padding: 120px 72px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    background: var(--deep);
+    color: var(--cream);
+  }
+
+  .section-label {
+    font-size: 11px; font-weight: 500;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--saffron);
+    margin-bottom: 20px;
+    display: flex; align-items: center; gap: 12px;
+  }
+
+  .section-label::before {
+    content: '';
+    display: block; width: 32px; height: 1px;
+    background: var(--saffron);
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 4vw, 58px);
+    font-weight: 900;
+    line-height: 1.05;
+    margin-bottom: 28px;
+  }
+
+  .section-title em {
+    font-style: italic;
+    color: var(--saffron);
+  }
+
+  .section-body {
+    font-size: 16px; font-weight: 300;
+    line-height: 1.8; opacity: 0.8;
+    margin-bottom: 20px;
+  }
+
+  .market-stats {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 24px; margin-top: 48px;
+  }
+
+  .stat {
+    border-top: 1px solid rgba(232,121,58,0.3);
+    padding-top: 20px;
+  }
+
+  .stat-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px; color: var(--saffron);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 12px; font-weight: 400;
+    letter-spacing: 0.05em;
+    opacity: 0.6; margin-top: 4px;
+  }
+
+  .market-visual {
+    position: relative;
+  }
+
+  .market-visual-box {
+    background: rgba(232,121,58,0.1);
+    border: 1px solid rgba(232,121,58,0.2);
+    border-radius: 4px;
+    padding: 48px;
+    aspect-ratio: 4/5;
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+
+  .market-visual-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 96px; font-weight: 900; font-style: italic;
+    color: rgba(232,121,58,0.15);
+    line-height: 0.9;
+    text-align: center;
+    user-select: none;
+  }
+
+  .market-tag {
+    position: absolute; top: 24px; right: 24px;
+    background: var(--saffron);
+    color: white;
+    padding: 8px 16px;
+    font-size: 11px; font-weight: 500;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    border-radius: 2px;
+  }
+
+  /* ABOUT BOTIWALLA */
+  .section-botiwalla {
+    padding: 120px 72px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    background: var(--cream);
+  }
+
+  .boti-visual {
+    background: var(--blush);
+    border-radius: 4px;
+    padding: 48px;
+    aspect-ratio: 1;
+    display: flex; flex-direction: column;
+    justify-content: flex-end;
+    position: relative; overflow: hidden;
+  }
+
+  .boti-visual-bg {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .boti-visual-bg-text {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 160px;
+    color: rgba(139,37,0,0.07);
+    letter-spacing: -0.02em;
+    text-align: center;
+    user-select: none;
+  }
+
+  .boti-tag {
+    position: relative; z-index: 2;
+    background: var(--spice);
+    color: white;
+    padding: 24px 28px;
+    border-radius: 2px;
+    display: inline-block;
+    align-self: flex-start;
+  }
+
+  .boti-tag-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px; letter-spacing: 0.06em;
+    display: block; line-height: 1;
+  }
+
+  .boti-tag-sub {
+    font-size: 11px; font-weight: 400;
+    opacity: 0.75; letter-spacing: 0.08em;
+    text-transform: uppercase; margin-top: 4px;
+    display: block;
+  }
+
+  .boti-dishes {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-top: 32px;
+  }
+
+  .dish-pill {
+    background: var(--blush);
+    color: var(--spice);
+    padding: 8px 16px;
+    border-radius: 100px;
+    font-size: 13px; font-weight: 500;
+    border: 1px solid rgba(139,37,0,0.15);
+  }
+
+  /* VENDORS */
+  .section-vendors {
+    padding: 120px 72px;
+    background: #F5EDD8;
+  }
+
+  .section-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 64px;
+  }
+
+  .vendor-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+
+  .vendor-card {
+    background: var(--deep);
+    color: var(--cream);
+    padding: 40px 36px;
+    position: relative; overflow: hidden;
+    transition: transform 0.3s;
+    cursor: pointer;
+  }
+
+  .vendor-card:hover { transform: scale(1.02); z-index: 2; }
+
+  .vendor-card-accent {
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+
+  .accent-saffron { background: var(--saffron); }
+  .accent-sage { background: var(--sage); }
+  .accent-turmeric { background: var(--turmeric); }
+  .accent-spice { background: var(--spice); }
+  .accent-blush { background: #C4856A; }
+  .accent-deep { background: #3A6B8A; }
+
+  .vendor-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 64px; color: rgba(255,255,255,0.06);
+    line-height: 1; margin-bottom: 16px;
+  }
+
+  .vendor-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .vendor-type {
+    font-size: 11px; font-weight: 500;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    opacity: 0.5; margin-bottom: 16px;
+  }
+
+  .vendor-desc {
+    font-size: 14px; font-weight: 300;
+    line-height: 1.65; opacity: 0.7;
+  }
+
+  /* CALENDAR */
+  .section-calendar {
+    padding: 120px 72px;
+    background: var(--deep);
+    color: var(--cream);
+  }
+
+  .calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    margin-top: 64px;
+  }
+
+  .event-card {
+    border: 1px solid rgba(232,121,58,0.2);
+    border-radius: 4px;
+    padding: 36px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 28px;
+    align-items: start;
+    transition: border-color 0.2s, background 0.2s;
+    cursor: pointer;
+  }
+
+  .event-card:hover {
+    border-color: var(--saffron);
+    background: rgba(232,121,58,0.05);
+  }
+
+  .event-card.featured {
+    grid-column: 1 / -1;
+    background: rgba(232,121,58,0.08);
+    border-color: rgba(232,121,58,0.4);
+  }
+
+  .event-date {
+    text-align: center; min-width: 64px;
+  }
+
+  .event-month {
+    font-size: 11px; font-weight: 500;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--saffron);
+    display: block;
+  }
+
+  .event-day {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 52px; color: white;
+    line-height: 1; display: block;
+  }
+
+  .event-weekday {
+    font-size: 11px; opacity: 0.4;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    display: block;
+  }
+
+  .event-info { }
+
+  .event-tag {
+    display: inline-block;
+    background: var(--saffron);
+    color: white;
+    padding: 4px 12px;
+    font-size: 10px; font-weight: 500;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    border-radius: 2px;
+    margin-bottom: 12px;
+  }
+
+  .event-tag.market { background: var(--sage); }
+  .event-tag.popup { background: #3A6B8A; }
+  .event-tag.boozi { background: var(--spice); }
+
+  .event-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; font-weight: 700;
+    line-height: 1.2; margin-bottom: 8px;
+  }
+
+  .event-card.featured .event-name { font-size: 30px; }
+
+  .event-details {
+    font-size: 13px; font-weight: 300;
+    opacity: 0.6; line-height: 1.6;
+  }
+
+  .event-location {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 12px; opacity: 0.45;
+    margin-top: 12px; letter-spacing: 0.03em;
+  }
+
+  .event-location::before {
+    content: '◎';
+    font-size: 10px;
+    color: var(--saffron);
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 64px 72px 40px;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 48px;
+  }
+
+  .footer-brand {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px; letter-spacing: 0.1em;
+    color: var(--saffron);
+    margin-bottom: 16px;
+  }
+
+  .footer-tagline {
+    font-size: 13px; font-weight: 300;
+    line-height: 1.7; opacity: 0.6;
+    max-width: 280px;
+  }
+
+  .footer-col-title {
+    font-size: 11px; font-weight: 500;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--saffron); margin-bottom: 20px;
+  }
+
+  .footer-links { list-style: none; }
+
+  .footer-links li {
+    margin-bottom: 10px;
+  }
+
+  .footer-links a {
+    font-size: 13px; font-weight: 300;
+    color: var(--cream); opacity: 0.6;
+    text-decoration: none;
+    transition: opacity 0.2s;
+  }
+
+  .footer-links a:hover { opacity: 1; }
+
+  .footer-bottom {
+    grid-column: 1 / -1;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 24px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+
+  .footer-copy {
+    font-size: 12px; opacity: 0.35;
+    letter-spacing: 0.04em;
+  }
+
+  .footer-social {
+    display: flex; gap: 20px;
+  }
+
+  .footer-social a {
+    font-size: 11px; font-weight: 500;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--cream); opacity: 0.4;
+    text-decoration: none;
+    transition: opacity 0.2s;
+  }
+
+  .footer-social a:hover { opacity: 1; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-eyebrow { animation: fadeUp 0.7s ease both; }
+  .hero-title { animation: fadeUp 0.7s ease 0.1s both; }
+  .hero-subtitle { animation: fadeUp 0.7s ease 0.2s both; }
+  .hero-buttons { animation: fadeUp 0.7s ease 0.3s both; }
+  .hero-scroll { animation: fadeUp 0.7s ease 0.5s both; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">DC Asian Market</div>
+  <ul class="nav-links">
+    <li><a href="#market">The Market</a></li>
+    <li><a href="#botiwalla">Botiwalla</a></li>
+    <li><a href="#vendors">Vendors</a></li>
+    <li><a href="#calendar">Events</a></li>
+    <li><a href="#calendar" class="nav-cta">Get Tickets</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Upton Place · Tenleytown, D.C.</div>
+    <h1 class="hero-title">
+      The DC<br><em>Asian</em><br>Market
+    </h1>
+    <p class="hero-subtitle">
+      A quarterly celebration of Asian food, culture, and community — brought to life in the heart of Tenleytown by Botiwalla and friends.
+    </p>
+    <div class="hero-buttons">
+      <a href="#calendar" class="btn-primary">See Upcoming Dates</a>
+      <a href="#market" class="btn-outline">About the Market</a>
+    </div>
+    <div class="hero-scroll">Scroll to explore</div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-bg-pattern">
+      <div class="hero-pattern-text">FLAVOR<br>CULTURE<br>MARKET</div>
+    </div>
+    <div class="hero-badge">
+      <span class="hero-badge-date">APR 19</span>
+      <span class="hero-badge-sub">Next Market · Upton Place</span>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT MARKET -->
+<section class="section-market" id="market">
+  <div>
+    <div class="section-label">About the Market</div>
+    <h2 class="section-title">Where culture<br>meets the <em>table</em></h2>
+    <p class="section-body">
+      The DC Asian Market is a quarterly event that brings together the best of Asian food, art, and community in one immersive experience at Upton Place in Tenleytown.
+    </p>
+    <p class="section-body">
+      Born from Botiwalla's belief that food is the most powerful entry point into a culture, the market partners with local vendors, student organizations, and cultural groups to create something bigger than a meal — a moment worth making the trip for.
+    </p>
+    <div class="market-stats">
+      <div class="stat">
+        <div class="stat-number">12+</div>
+        <div class="stat-label">Vendors & partners</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number">4×</div>
+        <div class="stat-label">Per year, quarterly</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number">Free</div>
+        <div class="stat-label">Entry, open to all</div>
+      </div>
+    </div>
+  </div>
+  <div class="market-visual">
+    <div class="market-visual-box">
+      <div class="market-visual-text">Asian<br>Market</div>
+      <div class="market-tag">Quarterly Event</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT BOTIWALLA -->
+<section class="section-botiwalla" id="botiwalla">
+  <div class="boti-visual">
+    <div class="boti-visual-bg">
+      <div class="boti-visual-bg-text">BOTI<br>WALLA</div>
+    </div>
+    <div class="boti-tag">
+      <span class="boti-tag-name">Botiwalla</span>
+      <span class="boti-tag-sub">Indian Street Kitchen · Upton Place</span>
+    </div>
+  </div>
+  <div>
+    <div class="section-label">About Botiwalla</div>
+    <h2 class="section-title" style="color: var(--deep);">Indian street food,<br><em>reimagined</em><br>for D.C.</h2>
+    <p class="section-body" style="color: #5C4030;">
+      Botiwalla brings the bold, unapologetic flavors of Indian street food to Upton Place. Think kati rolls, fragrant rice bowls, and smoky kebabs — the kind of food that's eaten standing up on a Mumbai street corner, now served steps from campus.
+    </p>
+    <p class="section-body" style="color: #5C4030;">
+      As the anchor vendor and founding partner of the DC Asian Market, Botiwalla is more than a restaurant — it's a cultural hub where students discover something new every time they show up.
+    </p>
+    <div class="boti-dishes">
+      <span class="dish-pill">Kati Rolls</span>
+      <span class="dish-pill">Smoky Kebabs</span>
+      <span class="dish-pill">Chaat</span>
+      <span class="dish-pill">Biryani</span>
+      <span class="dish-pill">Mango Lassi</span>
+      <span class="dish-pill">Samosas</span>
+    </div>
+  </div>
+</section>
+
+<!-- VENDORS -->
+<section class="section-vendors" id="vendors">
+  <div class="section-header">
+    <div>
+      <div class="section-label" style="color: var(--saffron);">Market Vendors</div>
+      <h2 class="section-title" style="color: var(--deep); font-size: clamp(32px, 3.5vw, 48px);">Meet the <em>makers</em></h2>
+    </div>
+    <a href="#calendar" class="btn-primary">Join as a Vendor</a>
+  </div>
+  <div class="vendor-grid">
+    <div class="vendor-card">
+      <div class="vendor-card-accent accent-saffron"></div>
+      <div class="vendor-number">01</div>
+      <div class="vendor-name">Botiwalla</div>
+      <div class="vendor-type">Indian Street Kitchen</div>
+      <div class="vendor-desc">The anchor of the market. Bold kati rolls, kebabs, and chaat that put Indian street food at the center of the table.</div>
+    </div>
+    <div class="vendor-card">
+      <div class="vendor-card-accent accent-sage"></div>
+      <div class="vendor-number">02</div>
+      <div class="vendor-name">Pho & Co.</div>
+      <div class="vendor-type">Vietnamese Kitchen</div>
+      <div class="vendor-desc">Slow-simmered broths and fresh herbs. A bowl of pho that tastes like it took all day — because it did.</div>
+    </div>
+    <div class="vendor-card">
+      <div class="vendor-card-accent accent-turmeric"></div>
+      <div class="vendor-number">03</div>
+      <div class="vendor-name">Mochi Mochi</div>
+      <div class="vendor-type">Japanese Sweets</div>
+      <div class="vendor-desc">Handmade mochi, matcha soft serve, and daifuku in flavors that change every quarter.</div>
+    </div>
+    <div class="vendor-card">
+      <div class="vendor-card-accent accent-spice"></div>
+      <div class="vendor-number">04</div>
+      <div class="vendor-name">Seoul Bowl</div>
+      <div class="vendor-type">Korean Street Food</div>
+      <div class="vendor-desc">Tteokbokki, corn dogs, and kimchi fried rice served fast and fiery from a pop-up station.</div>
+    </div>
+    <div class="vendor-card">
+      <div class="vendor-card-accent accent-blush"></div>
+      <div class="vendor-number">05</div>
+      <div class="vendor-name">Bao House</div>
+      <div class="vendor-type">Taiwanese Buns</div>
+      <div class="vendor-desc">Pillowy steamed bao stuffed with slow-braised pork, pickled veg, and house sauces.</div>
+    </div>
+    <div class="vendor-card">
+      <div class="vendor-card-accent accent-deep"></div>
+      <div class="vendor-number">06</div>
+      <div class="vendor-name">Sip & Steep</div>
+      <div class="vendor-type">Tea & Drinks</div>
+      <div class="vendor-desc">Taiwanese bubble tea, Thai iced tea, and seasonal drinks made to order from loose leaf blends.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CALENDAR -->
+<section class="section-calendar" id="calendar">
+  <div class="section-label">Upcoming Events</div>
+  <h2 class="section-title">Mark your <em>calendar</em></h2>
+  <div class="calendar-grid">
+
+    <div class="event-card featured">
+      <div class="event-date">
+        <span class="event-month">Apr</span>
+        <span class="event-day">19</span>
+        <span class="event-weekday">Saturday</span>
+      </div>
+      <div class="event-info">
+        <span class="event-tag market">Asian Market</span>
+        <div class="event-name">Spring DC Asian Market — Grand Opening Edition</div>
+        <div class="event-details">The biggest market of the year. 12+ vendors, live music, cultural performances, and the official opening celebration of Botiwalla at Upton Place. Free entry, open to all.</div>
+        <div class="event-location">Upton Place Courtyard · Tenleytown, D.C. · 12pm – 8pm</div>
+      </div>
+    </div>
+
+    <div class="event-card">
+      <div class="event-date">
+        <span class="event-month">Apr</span>
+        <span class="event-day">04</span>
+        <span class="event-weekday">Friday</span>
+      </div>
+      <div class="event-info">
+        <span class="event-tag popup">Campus Pop-Up</span>
+        <div class="event-name">GW Campus Pop-Up</div>
+        <div class="event-details">Free samples of Botiwalla's signature kati rolls and chaat. Find us near Kogan Plaza.</div>
+        <div class="event-location">George Washington University · 11am – 2pm</div>
+      </div>
+    </div>
+
+    <div class="event-card">
+      <div class="event-date">
+        <span class="event-month">Apr</span>
+        <span class="event-day">10</span>
+        <span class="event-weekday">Thursday</span>
+      </div>
+      <div class="event-info">
+        <span class="event-tag popup">Campus Pop-Up</span>
+        <div class="event-name">Georgetown Campus Pop-Up</div>
+        <div class="event-details">Taste before you visit. We're coming to Georgetown with samples and a reason to make the trip to Upton Place.</div>
+        <div class="event-location">Georgetown University · Red Square · 12pm – 3pm</div>
+      </div>
+    </div>
+
+    <div class="event-card">
+      <div class="event-date">
+        <span class="event-month">Apr</span>
+        <span class="event-day">25</span>
+        <span class="event-weekday">Friday</span>
+      </div>
+      <div class="event-info">
+        <span class="event-tag boozi">Boozi-Walla</span>
+        <div class="event-name">Boozi-Walla Night</div>
+        <div class="event-details">Grab drinks, play carrom and kabaddi-inspired games, and make it a night. Bi-weekly every other Friday.</div>
+        <div class="event-location">Botiwalla · Upton Place · 4pm – Close</div>
+      </div>
+    </div>
+
+    <div class="event-card">
+      <div class="event-date">
+        <span class="event-month">May</span>
+        <span class="event-day">01</span>
+        <span class="event-weekday">Thursday</span>
+      </div>
+      <div class="event-info">
+        <span class="event-tag popup">Campus Pop-Up</span>
+        <div class="event-name">AU Campus Pop-Up</div>
+        <div class="event-details">Free samples on the quad before finals season hits. Come eat something good while you still can.</div>
+        <div class="event-location">American University · Quad · 11am – 2pm</div>
+      </div>
+    </div>
+
+    <div class="event-card">
+      <div class="event-date">
+        <span class="event-month">Jul</span>
+        <span class="event-day">12</span>
+        <span class="event-weekday">Saturday</span>
+      </div>
+      <div class="event-info">
+        <span class="event-tag market">Asian Market</span>
+        <div class="event-name">Summer DC Asian Market</div>
+        <div class="event-details">The second quarterly market of the year. New vendors, new flavors, same energy. Free entry.</div>
+        <div class="event-location">Upton Place Courtyard · Tenleytown, D.C. · 12pm – 8pm</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-brand">DC Asian Market</div>
+    <div class="footer-tagline">A quarterly celebration of Asian food, culture, and community at Upton Place in Tenleytown, D.C. Presented by Botiwalla.</div>
+  </div>
+  <div>
+    <div class="footer-col-title">Navigate</div>
+    <ul class="footer-links">
+      <li><a href="#market">The Market</a></li>
+      <li><a href="#botiwalla">Botiwalla</a></li>
+      <li><a href="#vendors">Vendors</a></li>
+      <li><a href="#calendar">Events</a></li>
+    </ul>
+  </div>
+  <div>
+    <div class="footer-col-title">Get Involved</div>
+    <ul class="footer-links">
+      <li><a href="#">Become a Vendor</a></li>
+      <li><a href="#">Partner With Us</a></li>
+      <li><a href="#">Campus Orgs</a></li>
+      <li><a href="#">Volunteer</a></li>
+    </ul>
+  </div>
+  <div>
+    <div class="footer-col-title">Visit</div>
+    <ul class="footer-links">
+      <li><a href="#">Upton Place</a></li>
+      <li><a href="#">Tenleytown, D.C.</a></li>
+      <li><a href="#">Directions</a></li>
+      <li><a href="#">Contact Us</a></li>
+    </ul>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 DC Asian Market · Presented by Botiwalla at Upton Place</div>
+    <div class="footer-social">
+      <a href="#">Instagram</a>
+      <a href="#">TikTok</a>
+      <a href="#">Twitter</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
